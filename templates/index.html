@@ -27,7 +27,6 @@
       width: 100%;
       height: 100%;
       margin: 0;
-      overflow: hidden;
       background:
         radial-gradient(circle at top left, rgba(93, 137, 255, 0.14), transparent 30rem),
         linear-gradient(145deg, #0a0d13 0%, var(--bg) 52%, #11151d 100%);
@@ -36,8 +35,8 @@
     }
 
     body {
-      height: 100vh;
-      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -48,10 +47,11 @@
 
     .shell {
       width: min(1120px, 100%);
-      max-height: 100vh;
-      max-height: 100dvh;
+      height: calc(100vh - 36px);
+      height: calc(100dvh - 36px);
       display: grid;
       grid-template-columns: minmax(180px, 220px) minmax(300px, 440px) minmax(210px, 260px);
+      grid-template-rows: auto minmax(0, 1fr) auto;
       gap: 18px;
       align-items: start;
     }
@@ -103,12 +103,12 @@
     }
 
     .panel-header {
-      min-height: 40px;
+      min-height: 36px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 12px;
+      padding: 8px 12px;
       border-bottom: 1px solid rgba(48, 59, 78, 0.75);
       color: var(--muted);
       font-size: 0.75rem;
@@ -118,18 +118,27 @@
     }
 
     .panel-body {
-      padding: 12px;
+      padding: 10px;
     }
 
     .side {
       display: grid;
-      gap: 14px;
+      gap: 12px;
+      align-content: start;
+      min-height: 0;
+    }
+
+    .board-area {
+      min-height: 0;
+      display: flex;
+      justify-content: center;
     }
 
     .board-wrap {
       position: relative;
-      width: 100%;
-      aspect-ratio: 10 / 20;
+      width: calc(var(--cell, 32px) * 10 + 2px);
+      height: calc(var(--cell, 32px) * 20 + 2px);
+      flex: 0 0 auto;
       border: 1px solid #3b4961;
       border-radius: 8px;
       background: var(--board);
@@ -175,7 +184,7 @@
 
     .stats {
       display: grid;
-      gap: 10px;
+      gap: 8px;
     }
 
     .stat {
@@ -183,7 +192,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
-      padding: 11px 12px;
+      padding: 9px 10px;
       border: 1px solid rgba(48, 59, 78, 0.8);
       border-radius: 8px;
       background: rgba(14, 18, 26, 0.48);
@@ -198,24 +207,24 @@
     }
 
     .stat strong {
-      font-size: 1.3rem;
+      font-size: 1.15rem;
       font-variant-numeric: tabular-nums;
     }
 
     .mini {
       width: 100%;
-      height: 98px;
+      height: 82px;
       border-radius: 8px;
       background: rgba(9, 12, 18, 0.34);
     }
 
     .next-list {
       display: grid;
-      gap: 10px;
+      gap: 8px;
     }
 
     .next-list .mini {
-      height: 72px;
+      height: 58px;
     }
 
     .controls {
@@ -241,7 +250,7 @@
     }
 
     .touch button {
-      min-height: 48px;
+      min-height: 42px;
       border: 1px solid var(--line);
       border-radius: 8px;
       background: #172030;
@@ -263,11 +272,18 @@
 
       .shell {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto auto minmax(0, 1fr) auto;
+        height: calc(100vh - 24px);
+        height: calc(100dvh - 24px);
         gap: 12px;
       }
 
       .brand {
         align-items: start;
+      }
+
+      h1 {
+        font-size: clamp(1.65rem, 6vw, 2.5rem);
       }
 
       .board-area {
@@ -291,11 +307,50 @@
       .state-line {
         display: none;
       }
+
+      .side {
+        gap: 10px;
+      }
+
+      .panel-header {
+        min-height: 32px;
+        padding: 7px 10px;
+      }
+
+      .panel-body {
+        padding: 8px;
+      }
+
+      .mini {
+        height: 64px;
+      }
+
+      .next-list .mini {
+        height: 44px;
+      }
+
+      .controls {
+        gap: 5px;
+        font-size: 0.8rem;
+        line-height: 1.18;
+      }
+
+      .stat {
+        padding: 7px 9px;
+      }
     }
 
     @media (max-width: 520px) {
+      body {
+        padding: 8px;
+      }
+
       .shell {
         grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto auto;
+        height: calc(100vh - 16px);
+        height: calc(100dvh - 16px);
+        gap: 8px;
       }
 
       .brand,
@@ -309,6 +364,7 @@
       .side.left,
       .side.right {
         grid-template-columns: 1fr 1fr;
+        gap: 8px;
       }
 
       .side.right .panel:last-child {
@@ -317,6 +373,65 @@
 
       .touch {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .touch button {
+        min-height: 34px;
+        font-size: 0.82rem;
+      }
+
+      h1 {
+        font-size: clamp(1.35rem, 9vw, 1.9rem);
+      }
+
+      .panel-header {
+        min-height: 28px;
+        padding: 5px 8px;
+        font-size: 0.66rem;
+      }
+
+      .panel-body {
+        padding: 6px;
+      }
+
+      .mini {
+        height: 46px;
+      }
+
+      .next-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 5px;
+      }
+
+      .next-list .mini {
+        height: 36px;
+      }
+
+      .stats {
+        gap: 5px;
+      }
+
+      .stat {
+        padding: 5px 6px;
+        gap: 8px;
+      }
+
+      .stat span {
+        font-size: 0.62rem;
+      }
+
+      .stat strong {
+        font-size: 0.94rem;
+      }
+
+      .controls {
+        gap: 3px;
+        font-size: 0.7rem;
+      }
+
+      .control-row {
+        gap: 6px;
       }
     }
   </style>
@@ -398,7 +513,6 @@
 
     const COLS = 10;
     const ROWS = 20;
-    const CELL = 32;
     const LOCK_DELAY = 500;
     const NEXT_VISIBLE = 4;
     const COLORS = {
@@ -478,6 +592,12 @@
 
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
+    const shell = document.querySelector(".shell");
+    const brand = document.querySelector(".brand");
+    const boardArea = document.querySelector(".board-area");
+    const leftSide = document.querySelector(".side.left");
+    const rightSide = document.querySelector(".side.right");
+    const touchControls = document.querySelector(".touch");
     const holdCanvas = document.getElementById("holdCanvas");
     const holdCtx = holdCanvas.getContext("2d");
     const nextCanvases = Array.from(document.querySelectorAll(".next"));
@@ -503,6 +623,7 @@
     let paused;
     let gameOver;
     let lastTime;
+    let CELL = 32;
 
     function newPiece(kind) {
       return { kind, x: 3, y: -2, rot: 0 };
@@ -577,6 +698,39 @@
       fillQueue();
       spawnPiece();
       draw();
+    }
+
+    function visibleHeight(element) {
+      return getComputedStyle(element).display === "none" ? 0 : element.offsetHeight;
+    }
+
+    function resizeBoard() {
+      const shellStyle = getComputedStyle(shell);
+      const rowGap = parseFloat(shellStyle.rowGap) || 0;
+      const shellHeight = shell.clientHeight;
+      const boardWidth = Math.max(120, boardArea.clientWidth - 2);
+      const widthCell = Math.floor(boardWidth / COLS);
+      let fixedHeight;
+      let gapRows;
+
+      if (window.innerWidth <= 520) {
+        fixedHeight = visibleHeight(brand) + visibleHeight(leftSide) + visibleHeight(rightSide) + visibleHeight(touchControls);
+        gapRows = 4;
+      } else if (window.innerWidth <= 860) {
+        fixedHeight = visibleHeight(brand) + Math.max(visibleHeight(leftSide), visibleHeight(rightSide)) + visibleHeight(touchControls);
+        gapRows = 3;
+      } else {
+        fixedHeight = visibleHeight(brand);
+        gapRows = 1;
+      }
+
+      const availableBoardHeight = Math.max(ROWS * 8, shellHeight - fixedHeight - (rowGap * gapRows) - 2);
+      const heightCell = Math.floor(availableBoardHeight / ROWS);
+      CELL = Math.max(8, Math.min(widthCell, heightCell));
+      shell.style.setProperty("--cell", `${CELL}px`);
+      canvas.width = COLS * CELL;
+      canvas.height = ROWS * CELL;
+      if (board) draw();
     }
 
     function gravityInterval() {
@@ -885,7 +1039,13 @@
       });
     });
 
+    window.addEventListener("resize", resizeBoard);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", resizeBoard);
+    }
+
     resetGame();
+    resizeBoard();
     requestAnimationFrame(loop);
   </script>
 </body>
